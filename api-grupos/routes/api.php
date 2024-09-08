@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\GrupoController;
+use App\Http\Controllers\RolController;
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
@@ -19,4 +20,16 @@ Route::prefix('grupos')->group(function () {
     Route::patch('/{id}', [GrupoController::class, 'semiModificar']);
 
     Route::delete('/{id}', [GrupoController::class, 'baja']);
+});
+
+Route::prefix('roles')->group(function () {
+    Route::get('/', [RolController::class, 'listar']);
+    Route::get('/{id}', [RolController::class, 'buscar']);
+
+    Route::post('/', [RolController::class, 'alta']);
+
+    Route::put('/{id}', [RolController::class, 'modificar']);
+    Route::patch('/{id}', [RolController::class, 'semiModificar']);
+
+    Route::delete('/{id}', [RolController::class, 'baja']);
 });

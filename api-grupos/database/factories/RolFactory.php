@@ -14,7 +14,9 @@ class RolFactory extends Factory
     public function definition()
     {
         return [
-            //
+            'created_at' => now(),
+            'updated_at' => now(),
+            'deleted_at' => null,
         ];
     }
 }
