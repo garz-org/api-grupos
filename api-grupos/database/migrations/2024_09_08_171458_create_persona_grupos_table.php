@@ -14,8 +14,14 @@ class CreatePersonaGruposTable extends Migration
     public function up()
     {
         Schema::create('persona_grupos', function (Blueprint $table) {
-            $table->id();
+            $table->foreignId('persona_id')->constrained('personas')->onDelete('cascade');
+            $table->foreignId('grupo_id')->constrained('grupos')->onDelete('cascade');
+            $table->foreignId('rol_id')->constrained('roles')->onDelete('cascade');
+
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->primary(['persona_id', 'grupo_id'])->unique();  
         });
     }
 
