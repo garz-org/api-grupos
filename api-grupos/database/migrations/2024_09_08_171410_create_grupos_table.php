@@ -15,7 +15,12 @@ class CreateGruposTable extends Migration
     {
         Schema::create('grupos', function (Blueprint $table) {
             $table->id();
+            $table->string('nombre');
+            $table->string('biografia')->nullable();
+            $table->binary('foto')->nullable();
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

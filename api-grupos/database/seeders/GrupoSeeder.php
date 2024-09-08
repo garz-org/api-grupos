@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use App\Models\Grupo;
 
 class GrupoSeeder extends Seeder
 {
@@ -13,6 +14,14 @@ class GrupoSeeder extends Seeder
      */
     public function run()
     {
-        //
+        Grupo::factory(20)->create();
+
+        Grupo::factory(1)->create([
+            "id" => 5000,
+        ]);
+
+        Grupo::factory(1)->create([
+            "id" => 5001,
+        ]);
     }
 }

@@ -14,7 +14,12 @@ class GrupoFactory extends Factory
     public function definition()
     {
         return [
-            //
+            'nombre' => $this->faker->word . ' ' . $this->faker->word,
+            'biografia' => $this->faker->paragraphs(1, true),
+            'foto' => $this->faker->text(100),
+            'created_at' => now(),
+            'updated_at' => now(),
+            'deleted_at' => null,
         ];
     }
 }
