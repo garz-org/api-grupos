@@ -14,18 +14,30 @@ class PersonaGrupoSeeder extends Seeder
      */
     public function run()
     {
-        PersonaGrupo::factory(10)->create();
-
         PersonaGrupo::factory(1)->create([
-            "persona_id" => 5002,
-            "grupo_id" => 5000,
-            "rol_id" => 5000,
+            "persona_id" => 2,
+            "grupo_id" => 5001,
+            "rol_id" => 5001,
         ]);
 
         PersonaGrupo::factory(1)->create([
-            "persona_id" => 5003,
+            "persona_id" => 1,
+            "grupo_id" => 5002,
+            "rol_id" => 5002,
+        ]);
+
+        PersonaGrupo::factory(1)->create([
+            "id" => 5001,
+            "persona_id" => 1,
             "grupo_id" => 5001,
             "rol_id" => 5001,
+        ]);
+        
+        PersonaGrupo::factory(1)->create([
+            "id" => 5002,
+            "persona_id" => 2,
+            "grupo_id" => 5002,
+            "rol_id" => 5002,
         ]);
     }
 }
