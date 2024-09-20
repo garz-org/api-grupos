@@ -37,8 +37,13 @@ Route::prefix('roles')->group(function () {
 
 Route::prefix('personaGrupos')->group(function () {
     Route::get('/', [PersonaGrupoController::class, 'listar']);
+    Route::get('/{id}', [PersonaGrupoController::class, 'buscar']);
     Route::get('/personas/{id}', [PersonaGrupoController::class, 'buscarGruposDePersona']);
     Route::get('/grupos/{id}', [PersonaGrupoController::class, 'buscarPersonasDeGrupo']);
 
     Route::post('/', [PersonaGrupoController::class, 'alta']);
+
+    Route::put('/{id}', [PersonaGrupoController::class, 'modificar']);
+
+    Route::delete('/{id}', [PersonaGrupoController::class, 'baja']);
 });

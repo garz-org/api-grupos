@@ -40,6 +40,21 @@ class PersonaGrupoController extends Controller
         return response()->json($personaGrupos, 200);
     }
 
+    public function buscar($id)
+    {
+        $personaGrupo = PersonaGrupo::find($id);
+        if (!$personaGrupo) {
+            $info = $this->personaGrupoNoEncontrada($id);
+            return response()->json($info, 404);
+        }
+
+        $info = [
+            'persona grupo' => $personaGrupo,
+            'status' => 200
+        ];
+        return response()->json($info, 200);
+    }
+
     public function buscarGruposDePersona($persona_id)
     {
         $personaGrupos = PersonaGrupo::where('persona_id', $persona_id) -> get();
@@ -55,11 +70,11 @@ class PersonaGrupoController extends Controller
         return response()->json($info, 200);
     }
 
-    public function buscarPersonasDeGrupo($grupo_id)
+    public function buscarPersonasDeGrupo($personaGrupo_id)
     {
-        $personaGrupos = PersonaGrupo::where('grupo_id', $grupo_id) -> get();
+        $personaGrupos = PersonaGrupo::where('grupo_id', $personaGrupo_id) -> get();
         if (count($personaGrupos) < 1) {
-            $info = $this->personaGrupoNoEncontrada($grupo_id);
+            $info = $this->personaGrupoNoEncontrada($personaGrupo_id);
             return response()->json($info, 404);
         }
 
@@ -84,6 +99,44 @@ class PersonaGrupoController extends Controller
         }
         
         $info = $this->modificarBD($personaGrupo);
+        return response()->json($info, 201);
+    }
+
+    public function modificar(Request $request, $id)
+    {
+        $personaGrupo = PersonaGrupo::find($id);
+        if (!$personaGrupo) {
+            $info = $this->rolNoEncontrado($id);
+            return response()->json($info, 404);
+        }
+
+        try {
+            $personaGrupo->persona_id = $request->persona_id;
+            $personaGrupo->grupo_id = $request->grupo_id;
+            $personaGrupo->rol = $request->rol;
+            $personaGrupo->save();
+        } catch (Exception $e) {
+            $info = $this->errorModificarBD($e);
+            return response()->json($info, 500);
+        }
+
+        $info = $this->modificarBD($personaGrupo);
+        return response()->json($info, 201);
+    }
+
+    public function baja(Request $request, $id)
+    {
+        $personaGrupo = PersonaGrupo::find($id);
+        if (!$personaGrupo) {
+            $info = $this->personaGrupoNoEncontrada($id);
+            return response()->json($info, 404);
+        }
+        
+        $personaGrupo->delete();
+        $info = [
+            'mensaje' => 'Persona Grupo eliminada',
+            'status' => 201
+        ];
         return response()->json($info, 201);
     }
 }
