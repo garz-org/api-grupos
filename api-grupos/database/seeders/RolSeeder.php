@@ -22,12 +22,12 @@ class RolSeeder extends Seeder
         ]);
 
         Rol::factory(1)->create([
-            "id" => 5000,
+            "id" => 5001,
             "rol" => "Test1",
         ]);
 
         Rol::factory(1)->create([
-            "id" => 5001,
+            "id" => 5002,
             "rol" => "Test2",
         ]);
     }

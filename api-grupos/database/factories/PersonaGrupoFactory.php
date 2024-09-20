@@ -18,7 +18,7 @@ class PersonaGrupoFactory extends Factory
     {
         return [
             'grupo_id' => Grupo::all()->random()->id,
-            'persona_id' => $this->faker->numberBetween(5002,5021),
+            'persona_id' => $this->faker->numberBetween(1,10),
             'rol_id' => Rol::all()->random()->id,
         ];
     }

@@ -27,7 +27,7 @@ class GrupoTest extends TestCase
 
     public function test_BuscarUnGrupo()
     {
-        $response = $this->get('/api/grupos/5000');
+        $response = $this->get('/api/grupos/5001');
         $response->assertStatus(200);
         $response->assertJsonStructure([
             'grupo' => [

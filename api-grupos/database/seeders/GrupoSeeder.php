@@ -17,11 +17,11 @@ class GrupoSeeder extends Seeder
         Grupo::factory(20)->create();
 
         Grupo::factory(1)->create([
-            "id" => 5000,
+            "id" => 5001,
         ]);
 
         Grupo::factory(1)->create([
-            "id" => 5001,
+            "id" => 5002,
         ]);
     }
 }
