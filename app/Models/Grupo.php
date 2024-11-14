@@ -16,4 +16,14 @@ class Grupo extends Model
         'biografia',
         'foto',
     ];
+
+    public function PersonaGrupo()
+    {
+        return $this->hasMany(PersonaGrupo::class);
+    }
+
+    public function Rol()
+    {
+        return $this->hasManyThrough(Rol::class, PersonaGrupo::class);
+    }
 }

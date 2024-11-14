@@ -17,4 +17,14 @@ class PersonaGrupo extends Model
         'grupo_id',
         'rol_id',
     ];
+
+    public function Grupo()
+    {
+        return $this->belongsTo(Grupo::class);
+    }
+
+    public function Rol()
+    {
+        return $this->belongsTo(Rol::class);
+    }
 }

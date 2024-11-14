@@ -3,21 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Models\PersonaGrupo;
+use App\Models\Grupo;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Exception;
 
 class PersonaGrupoController extends Controller
 {
-    public function personaGrupoNoEncontrada($id){
+    public function personaGrupoNoEncontrada($id)
+    {
         $info = [
             'mensaje' => 'PersonaGrupo no encontrada',
             'status' => 404
         ];
-        return $info;   
+        return $info;
     }
 
-    public function modificarBD($personaGrupo){
+    public function modificarBD($personaGrupo)
+    {
         $info = [
             'mensaje' => $personaGrupo,
             'status' => 201
@@ -25,7 +28,8 @@ class PersonaGrupoController extends Controller
         return $info;
     }
 
-    public function errorModificarBD($e){
+    public function errorModificarBD($e)
+    {
         $info = [
             'mensaje' => 'Error al intentar modificar la BD',
             'excepción' => $e,
@@ -57,7 +61,10 @@ class PersonaGrupoController extends Controller
 
     public function buscarGruposDePersona($persona_id)
     {
-        $personaGrupos = PersonaGrupo::where('persona_id', $persona_id) -> get();
+        $personaGrupos = PersonaGrupo::where('persona_id', $persona_id)
+            ->with('Grupo')
+            ->get();
+
         if (count($personaGrupos) < 1) {
             $info = $this->personaGrupoNoEncontrada($persona_id);
             return response()->json($info, 404);
@@ -72,7 +79,7 @@ class PersonaGrupoController extends Controller
 
     public function buscarPersonasDeGrupo($personaGrupo_id)
     {
-        $personaGrupos = PersonaGrupo::where('grupo_id', $personaGrupo_id) -> get();
+        $personaGrupos = PersonaGrupo::where('grupo_id', $personaGrupo_id)->get();
         if (count($personaGrupos) < 1) {
             $info = $this->personaGrupoNoEncontrada($personaGrupo_id);
             return response()->json($info, 404);
@@ -89,15 +96,15 @@ class PersonaGrupoController extends Controller
     {
         try {
             $personaGrupo = PersonaGrupo::create([
-            'persona_id' => $request->persona_id,
-            'grupo_id' => $request->grupo_id,
-            'rol_id' => $request->rol_id
+                'persona_id' => $request->persona_id,
+                'grupo_id' => $request->grupo_id,
+                'rol_id' => $request->rol_id
             ]);
         } catch (Exception $e) {
             $info = $this->errorModificarBD($e);
             return response()->json($info, 500);
         }
-        
+
         $info = $this->modificarBD($personaGrupo);
         return response()->json($info, 201);
     }
@@ -131,7 +138,7 @@ class PersonaGrupoController extends Controller
             $info = $this->personaGrupoNoEncontrada($id);
             return response()->json($info, 404);
         }
-        
+
         $personaGrupo->delete();
         $info = [
             'mensaje' => 'Persona Grupo eliminada',
