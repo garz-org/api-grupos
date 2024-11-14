@@ -14,4 +14,10 @@ class Rol extends Model
     protected $fillable = [
         'rol',
     ];
+
+    public function PersonaGrupo()
+    {
+        return $this->hasMany(PersonaGrupo::class);
+    }
+
 }
