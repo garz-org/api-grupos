@@ -46,11 +46,7 @@ class PersonaGrupoController extends Controller
 
     public function buscar($id)
     {
-        $personaGrupo = PersonaGrupo::find($id);
-        if (!$personaGrupo) {
-            $info = $this->personaGrupoNoEncontrada($id);
-            return response()->json($info, 404);
-        }
+        $personaGrupo = PersonaGrupo::findOrFail($id);
 
         $info = [
             'persona grupo' => $personaGrupo,
